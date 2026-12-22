@@ -2,5 +2,11 @@
   "name": "racafe-skills",
   "description": "Skills internas de Analítica",
   "owner": { "name": "HCamiloYateT" },
-  "plugins": []
+  "plugins": [
+    {
+      "name": "racafe",
+      "source": "./plugins/racafe",
+      "description": "Skills de Analítica para R, Shiny y ETL"
+    }
+  ]
 }
