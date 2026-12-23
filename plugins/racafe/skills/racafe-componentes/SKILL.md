@@ -12,13 +12,13 @@ componente correcto, confirmar su firma real y usarlo.
 ## Procedimiento
 
 1. **Buscar en el proyecto.** Si la app ya resuelve el caso, usar el mismo componente y patrón.
-2. **Buscar en el catálogo.** Leer [references/catalogo.md](references/catalogo.md) y elegir por necesidad. Es un índice:
-   sirve para saber qué existe, no para adivinar argumentos.
+2. **Buscar en el catálogo.** Leer [references/catalogo.md](references/catalogo.md) y elegir por necesidad. Es un
+   índice: sirve para saber qué existe, no para adivinar argumentos.
 3. **Confirmar la firma** en la versión que usa el proyecto (ver abajo).
 4. **Usar** como `paquete::funcion()`, sin `library()`.
-5. **Escribir código propio solo si no hay componente.** Preferir R base, Shiny o bs4Dash antes que una dependencia nueva,
-   y decir en la entrega qué faltó en la librería. Si serviría a varias apps, sugerir llevarlo a la librería; no
-   modificarla sin autorización.
+5. **Escribir código propio solo si no hay componente.** Preferir R base, Shiny o bs4Dash antes que una dependencia
+   nueva, y decir en la entrega qué faltó en la librería. Si serviría a varias apps, sugerir llevarlo a la librería;
+   no modificarla sin autorización.
 
 ## Confirmar la firma
 
@@ -43,8 +43,9 @@ Si no hay forma de consultar la firma, copiar un uso que ya exista en el proyect
 
 ## Elegir entre componentes parecidos
 
-Regla general: en **código nuevo**, preferir el componente de la columna "Usar". En **código existente**, mantener el que
-ya usa la pantalla; migrarlo solo si lo piden, porque cambia la apariencia y a veces el valor que recibe el server.
+Regla general: en **código nuevo**, preferir el componente de la columna "Usar". En **código existente**, mantener el
+que ya usa la pantalla; migrarlo solo si lo piden, porque cambia la apariencia y a veces el valor que recibe el
+server.
 
 | Necesidad | Usar | En lugar de |
 | --- | --- | --- |

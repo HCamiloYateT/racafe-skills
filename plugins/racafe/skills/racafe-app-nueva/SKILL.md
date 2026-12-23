@@ -47,8 +47,8 @@ Para los controles, tablas y KPI del módulo, seguir el skill `racafe-componente
 
 ## Reglas de la estructura
 
-- **`misc/` se carga completo.** `racafeCore::load_modules()` ejecuta todos sus `.R`: no agregar `source()` ni dejar allí
-  pruebas, copias o scripts sueltos.
+- **`misc/` se carga completo.** `racafeCore::load_modules()` ejecuta todos sus `.R`: no agregar `source()` ni dejar
+  allí pruebas, copias o scripts sueltos.
 - **`global.R` es compartido.** Todas las sesiones ven esos objetos: tratarlos como solo lectura. El estado de cada
   usuario va en reactivos dentro de `server`.
 - **Un reactivo por conjunto de datos.** KPI, tabla y descarga deben partir del mismo, para mostrar siempre las mismas

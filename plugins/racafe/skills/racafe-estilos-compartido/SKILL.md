@@ -5,8 +5,8 @@ description: Aplica o cambia la identidad visual de las apps Racafé con los rec
 
 # Estilos desde Compartido
 
-Compartido es la única fuente de CSS, scripts y logos. Un estilo escrito dentro de una app no llega a las demás y termina
-compitiendo con el corporativo, así que las apps leen estos recursos y no guardan copias.
+Compartido es la única fuente de CSS, scripts y logos. Un estilo escrito dentro de una app no llega a las demás y
+termina compitiendo con el corporativo, así que las apps leen estos recursos y no guardan copias.
 
 ## Antes de escribir CSS
 

@@ -45,8 +45,8 @@ Los nombres de tablas y columnas no se pueden interpolar así: validarlos contra
 
 ## Escribir sin dañar datos
 
-- Antes de escribir, validar columnas, tipos, llaves vacías o duplicadas y número de filas. Detenerse si `df` llega vacío
-  y eso no es un resultado válido.
+- Antes de escribir, validar columnas, tipos, llaves vacías o duplicadas y número de filas. Detenerse si `df` llega
+  vacío y eso no es un resultado válido.
 - Preferir `ReemplazarDatos()` por periodo o lote en cargas incrementales: repetir el proceso deja el mismo resultado.
 - Las llaves de `ReemplazarDatos()` deben cubrir exactamente las filas de `df`. Si son más amplias, borra datos que no
   vuelve a insertar.
