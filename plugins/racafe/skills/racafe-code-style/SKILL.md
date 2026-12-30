@@ -69,7 +69,7 @@ describiendo su propósito.
 
 - Secciones principales: `# XXX ----` (ej. `# Modulo Principal ----`,
   `# Relacionamiento ----`, `# Retorno ----`).
-- Subniveles: `## XXX ----`.
+- Subniveles: `## XXX ----`. En scripts de datos van sin guiones: `## XXX` (ver sección 10).
 - En español, con tildes/ñ, describiendo la **finalidad del bloque**, no
   línea por línea.
 - Se permiten comentarios largos (varias líneas, sin `----`) antes de un
@@ -143,3 +143,50 @@ ya escrito (no pide reescritura completa), aplicar estrictamente:
 - Ninguna línea debe superar 120 caracteres (o el límite que el usuario haya
   indicado), aprovechando el espacio disponible sin excederlo.
 - Entregar solo el fragmento afectado, no el archivo completo.
+
+## 10. Scripts de datos (`DataPrep.R` y ETL)
+
+Orden: encabezado (`tic`, fecha, `setwd`, locale, zona horaria, `options`), `# Librerías ----`, `# Fechas ----`,
+`# Funciones ----` si hacen falta, `# Auxiliares ----` y después una sección por tema.
+
+- Secciones principales con guiones (`# Auxiliares ----`); cada objeto en su subsección corta y sin guiones
+  (`## Marcas`, `## Defectos`). No agrupar varios catálogos en una subsección ni bajar a `###`.
+- El título de la subsección basta como comentario. Agregar otro solo si explica una regla del negocio.
+- Paquetes con `racafeCore::Loadpkg(c(...))`; después, las funciones se llaman sin `paquete::`.
+- Un objeto por fuente, con nombre propio (`nom_comercial`, `preparaciones`), y luego los `left_join()` en cadena, uno
+  por línea, con `relationship = "many-to-one"` para que un código repetido detenga el proceso.
+- No repetir la limpieza de `racafeBD::ConsultaSistema()`, que ya quita espacios sobrantes. No cambia a mayúsculas:
+  usar `LimpiarNombres()` solo si el cruce o la comparación lo necesita.
+- Consultar directamente la tabla conocida, sin sondeos de esquema ni tablas alternativas.
+- Cerrar cada sección con las validaciones en una línea (`if (...) stop(...)`), un `message()` de resumen y `rm()` de los
+  objetos intermedios. Al renombrar un objeto, actualizar también sus cruces y el `rm()`, y probar en una sesión limpia.
+
+Catálogos manuales con `tribble()`: encabezado en la línea de apertura, una fila por registro, columnas alineadas y
+cierre en la última fila. No usar secuencias (`917:922`) ni vectores paralelos: cada fila se debe poder editar sola.
+
+```r
+## Puntos de compra
+puntos_compra <- tribble(~CtbCecCos, ~PuntoCompra,
+                         917,        "MANZANAREZ",
+                         918,        "LA PLATA")
+```
+
+SQL corto en la misma línea. Si es largo, `sprintf()` va en la línea siguiente, alineado con el primer argumento; cada
+cláusula empieza bajo `SELECT`, cada condición ocupa una línea y termina en `AND`, y los valores van uno por línea. Las
+fechas se pasan como `%Y%m%d`.
+
+```r
+## Lotes
+lotes <- ConsultaSistema("cafesys",
+                         sprintf("SELECT DISTINCT SucCod, CLotCod AS LotCod, MCCod, MrcCod, DefCod
+                                  FROM LOTORD
+                                  WHERE CiaCod = 10 AND
+                                        SucCod IN (%s) AND
+                                        CLotFec >= '%s'",
+                                 paste(sucs$SucCod, collapse = ", "),
+                                 format(fecha_ini, "%Y%m%d")
+                                 )
+                         ) %>%
+  left_join(marcas, by = "MrcCod", relationship = "many-to-one") %>%
+  left_join(defectos, by = "DefCod", relationship = "many-to-one")
+```
